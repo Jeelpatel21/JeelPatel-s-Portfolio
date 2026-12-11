@@ -42,7 +42,17 @@ export async function POST(request: Request) {
       redirect: "follow",
     });
 
-    if (!upstream.ok) {
+    const rawBody = await upstream.text();
+    let parsedBody: { ok?: boolean; error?: string } | null = null;
+    try {
+      parsedBody = rawBody ? JSON.parse(rawBody) : null;
+    } catch {
+      parsedBody = null;
+    }
+
+    const contentType = upstream.headers.get("content-type") || "";
+    if (!upstream.ok || parsedBody?.ok === false || contentType.includes("text/html")) {
+      console.error("Contact webhook error:", upstream.status, parsedBody?.error || rawBody.slice(0, 200));
       return NextResponse.json(
         { ok: false, error: "Could not save your message to Google Sheets. Please try again." },
         { status: 502 }
