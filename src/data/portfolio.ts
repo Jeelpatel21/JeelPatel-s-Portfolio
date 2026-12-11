@@ -92,7 +92,7 @@ export const PORTFOLIO_DATA: PortfolioData = {
     links: {
       github: "https://github.com/Jeelpatel21",
       linkedin: "https://www.linkedin.com/in/jeelpatel21",
-      resume: "/resume/Jeel-Patel-Resume.pdf",
+      resume: "https://drive.google.com/file/d/1EAkOhMJi3QoeC6V60YRMN13Oo9eXLsmk/view?usp=drive_link",
     },
   },
 
